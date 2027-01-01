@@ -7,6 +7,8 @@ package mozjs
 #cgo windows,amd64 LDFLAGS: -ljs_static -ljsrust -Wl,-Bstatic -lc++ -lunwind -Wl,-Bdynamic -lws2_32 -lwinmm -lpsapi -ldbghelp -lntdll -luserenv -lbcrypt -ladvapi32 -lshell32 -lole32 -loleaut32 -luuid -lsynchronization
 #cgo linux,amd64 CXXFLAGS: -DXP_UNIX -DXP_LINUX
 #cgo linux,amd64 LDFLAGS: -ljs_static -ljsrust -Wl,-Bstatic -lstdc++ -Wl,-Bdynamic -lm -ldl -lpthread
+#cgo linux,arm CXXFLAGS: -DXP_UNIX -DXP_LINUX
+#cgo linux,arm LDFLAGS: -ljs_static -ljsrust -Wl,-Bstatic -lstdc++ -Wl,-Bdynamic -lm -ldl -lpthread
 #cgo linux,arm64,!android CXXFLAGS: -DXP_UNIX -DXP_LINUX
 #cgo linux,arm64,!android LDFLAGS: -ljs_static -ljsrust -Wl,-Bstatic -lstdc++ -Wl,-Bdynamic -lm -ldl -lpthread
 #cgo android,arm64 CXXFLAGS: -DXP_UNIX -DXP_LINUX -DANDROID -pthread
